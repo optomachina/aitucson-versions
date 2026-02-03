@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITucson — Website Concepts</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0f;
+            color: #fff;
+            min-height: 100vh;
+            padding: 3rem 2rem;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        h1 span { color: #00ff88; }
+        p.subtitle {
+            text-align: center;
+            color: #6b6b7b;
+            margin-bottom: 3rem;
+        }
+        .versions {
+            display: grid;
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .version-card {
+            background: #13131a;
+            border: 1px solid #2a2a3a;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .version-card:hover {
+            border-color: #00ff88;
+            background: #1a1a24;
+        }
+        .version-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00ff88;
+            opacity: 0.5;
+            width: 60px;
+            text-align: center;
+        }
+        .version-info h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .version-info p {
+            color: #6b6b7b;
+            font-size: 0.9375rem;
+        }
+        .tag {
+            display: inline-block;
+            background: #00ff88;
+            color: #0a0a0f;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            margin-left: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI<span>Tucson</span> Concepts</h1>
+    <p class="subtitle">5 website approaches for your IT/automation service</p>
+    
+    <div class="versions">
+        <a href="/1/" class="version-card">
+            <div class="version-num">1</div>
+            <div class="version-info">
+                <h2>The Local Partner <span class="tag">Tucson-Focused</span></h2>
+                <p>Community feel, desert colors, "your neighbor in tech" positioning. Warm and approachable.</p>
+            </div>
+        </a>
+        
+        <a href="/2/" class="version-card">
+            <div class="version-num">2</div>
+            <div class="version-info">
+                <h2>The AI Agency <span class="tag">Tech-Forward</span></h2>
+                <p>Sleek dark theme, neon accents, code snippets. Appeals to tech-savvy business owners.</p>
+            </div>
+        </a>
+        
+        <a href="/3/" class="version-card">
+            <div class="version-num">3</div>
+            <div class="version-info">
+                <h2>The Business Consultant <span class="tag">MBA Angle</span></h2>
+                <p>Navy/gold professional aesthetic. Revenue-focused, ROI-driven language. Problems/solutions framework.</p>
+            </div>
+        </a>
+        
+        <a href="/4/" class="version-card">
+            <div class="version-num">4</div>
+            <div class="version-info">
+                <h2>The Contractor Specialist <span class="tag">Trades-Focused</span></h2>
+                <p>Bold orange/navy, industry language, Joel as case study. Speaks directly to painters, HVAC, etc.</p>
+            </div>
+        </a>
+        
+        <a href="/5/" class="version-card">
+            <div class="version-num">5</div>
+            <div class="version-info">
+                <h2>The Fractional CTO <span class="tag">Premium Positioning</span></h2>
+                <p>Luxury black/gold, sophisticated tone. Compares to full-time CTO costs. High-value consultant angle.</p>
+            </div>
+        </a>
+    </div>
+</body>
+</html>

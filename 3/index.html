@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITucson — Business Growth Through Automation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #1a2332;
+            --navy-light: #2a3442;
+            --gold: #c9a227;
+            --gold-light: #d4b43a;
+            --cream: #faf8f5;
+            --text: #1a1a1a;
+            --text-light: #5a5a5a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .serif { font-family: 'Crimson Pro', serif; }
+        .header {
+            background: var(--navy);
+            color: white;
+            padding: 1.25rem 5%;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+        .logo span {
+            color: var(--gold);
+        }
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+        .nav a:hover {
+            color: var(--gold);
+        }
+        .hero {
+            background: var(--navy);
+            color: white;
+            padding: 6rem 5% 8rem;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 600;
+            line-height: 1.2;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+        .hero-cta {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 1.25rem 2.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .hero-cta:hover {
+            background: var(--gold-light);
+        }
+        .section {
+            padding: 5rem 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+        .problem-solution {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .problem-box {
+            background: #fff;
+            padding: 2rem;
+            border-left: 4px solid #c0392b;
+        }
+        .solution-box {
+            background: #fff;
+            padding: 2rem;
+            border-left: 4px solid var(--gold);
+        }
+        .box-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+        .problem-box .box-label { color: #c0392b; }
+        .solution-box .box-label { color: var(--gold); }
+        .box-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .box-content {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .roi-section {
+            background: var(--navy);
+            color: white;
+            padding: 5rem 5%;
+        }
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .roi-item h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        .roi-item p {
+            opacity: 0.8;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: #fff;
+            padding: 2.5rem;
+            border: 1px solid #e5e5e5;
+            transition: all 0.3s;
+        }
+        .service-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        .service-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        .case-study {
+            background: #fff;
+            padding: 5rem 5%;
+        }
+        .case-study-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .case-study h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial {
+            background: var(--cream);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--gold);
+        }
+        .testimonial p {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+        .testimonial cite {
+            display: block;
+            margin-top: 1rem;
+            font-style: normal;
+            font-weight: 600;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .pricing-card {
+            background: #fff;
+            padding: 2.5rem;
+            border: 2px solid #e5e5e5;
+            text-align: center;
+        }
+        .pricing-card.featured {
+            border-color: var(--gold);
+            position: relative;
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--navy);
+            padding: 0.25rem 1rem;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .pricing-name {
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        .pricing-price {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        .pricing-desc {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--navy);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--navy-light);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: white;
+        }
+        .footer {
+            background: var(--navy);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        .footer p {
+            opacity: 0.8;
+        }
+        @media (max-width: 768px) {
+            .roi-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">AI<span>Tucson</span></div>
+            <nav class="nav">
+                <a href="#problem">The Problem</a>
+                <a href="#services">Services</a>
+                <a href="#case-study">Results</a>
+                <a href="#pricing">Investment</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">Business Growth Through Technology</div>
+        <h1>Your Business Is Leaking Revenue. We Fix the Holes.</h1>
+        <p class="hero-subtitle">Every missed call is a lost job. Every delayed follow-up is money in your competitor's pocket. We build systems that capture revenue you're currently losing.</p>
+        <a href="#pricing" class="hero-cta">See How Much You're Losing</a>
+    </section>
+
+    <section class="section" id="problem">
+        <h2 class="section-title">The Revenue Problem</h2>
+        <p class="section-subtitle">Service businesses in Tucson are leaving money on the table every day</p>
+        
+        <div class="problem-solution">
+            <div class="problem-box">
+                <div class="box-label">The Cost</div>
+                <div class="box-title">The After-Hours Gap</div>
+                <div class="box-content">
+                    40% of leads call outside business hours. They get voicemail. By morning, they've already hired someone else. For a contractor averaging $5k per job, that's $2,000 lost per missed opportunity.
+                </div>
+            </div>
+            <div class="solution-box">
+                <div class="box-label">The Solution</div>
+                <div class="box-title">24/7 AI Capture</div>
+                <div class="box-content">
+                    Our AI voice agents answer every call, qualify the lead, and book consultations directly into your calendar—while you sleep, eat dinner with family, or work on other jobs.
+                </div>
+            </div>
+            <div class="problem-box">
+                <div class="box-label">The Cost</div>
+                <div class="box-title">The Follow-Up Failure</div>
+                <div class="box-content">
+                    80% of sales require 5+ follow-ups. Most contractors stop after 1. The average estimate sits for 3 days before any follow-up, by which time the prospect has gone cold.
+                </div>
+            </div>
+                <div class="solution-box">
+                <div class="box-label">The Solution</div>
+                <div class="box-title">Automated Nurture</div>
+                <div class="box-content">
+                    Our systems send personalized follow-ups via SMS and email at optimal intervals. No leads slip through cracks. Your pipeline stays warm without you remembering to make calls.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="roi-section">
+        <div class="roi-grid">
+            <div class="roi-item">
+                <h3>$48k</h3>
+                <p>Average annual revenue increase<br>for our clients</p>
+            </div>
+            <div class="roi-item">
+                <h3>3.2x</h3>
+                <p>Average ROI on automation<br>investment</p>
+            </div>
+            <div class="roi-item">
+                <h3>15hrs</h3>
+                <p>Weekly time saved through<br>automated systems</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <h2 class="section-title">Revenue Systems We Build</h2>
+        <p class="section-subtitle">Each service designed to capture revenue you're currently losing</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <h3>Lead Capture Systems</h3>
+                <p>AI voice agents, website chatbots, and form responders that qualify leads 24/7. Never miss another opportunity because you were on a job site or after hours.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <h3>Follow-Up Automation</h3>
+                <p>Multi-channel nurture sequences (email, SMS, voicemail drops) that keep prospects engaged until they buy. Automatic escalation when prospects go cold.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <h3>Review Generation</h3>
+                <p>Automated systems that request reviews at the perfect moment, filter negative feedback internally, and amplify positive reviews across Google, Yelp, and industry sites.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">04</div>
+                <h3>Integration Architecture</h3>
+                <p>Connect your CRM, estimating software, project management tools, and accounting systems. Eliminate double data entry and get real-time visibility into your business.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="case-study" id="case-study">
+        <div class="case-study-content">
+            <h2>Case Study: Joel's Painting</h2>
+            <p><strong>Business:</strong> Residential painting contractor in Tucson<br>
+            <strong>Challenge:</strong> Owner answering 30+ calls daily, 60% callback rate, working 60-hour weeks</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+                <div>
+                    <h4 style="color: #c0392b; margin-bottom: 1rem;">Before</h4>
+                    <ul style="list-style: none; line-height: 2; color: var(--text-light);">
+                        <li>• Owner answering all calls</li>
+                        <li>• 60% of leads got callbacks</li>
+                        <li>• Estimates sitting for days</li>
+                        <li>• Manual scheduling</li>
+                        <li>• No systematic review requests</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--gold); margin-bottom: 1rem;">After (90 Days)</h4>
+                    <ul style="list-style: none; line-height: 2; color: var(--text-light);">
+                        <li>• AI handles 90% of inquiries</li>
+                        <li>• 95% callback rate</li>
+                        <li>• Auto-follow-up in 2 hours</li>
+                        <li>• Self-service booking</li>
+                        <li>• 40% increase in reviews</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p>"Blaine didn't just sell me software—he built a system. My phone stopped ringing off the hook, but my calendar got fuller. I'm working fewer hours and making more money. The ROI was obvious within the first month."</p>
+                <cite>— Joel, Owner, Joel's Painting</cite>
+            </div>
+
+            <div style="background: var(--navy); color: white; padding: 2rem; text-align: center; margin-top: 2rem;">
+                <div style="font-family: 'Crimson Pro', serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 0.5rem;">$144,000</div>
+                <p>Additional annual revenue from captured leads and improved close rates</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <h2 class="section-title">Investment Options</h2>
+        <p class="section-subtitle">Monthly retainer. No long-term contracts. You should see ROI within 60 days or we don't deserve your business.</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-name">Foundation</div>
+                <div class="pricing-price">$500<span>/mo</span></div>
+                <div class="pricing-desc">Single system. Best for testing automation.</div>
+                <ul class="pricing-features">
+                    <li>1 AI voice agent OR automation workflow</li>
+                    <li>Basic CRM integration</li>
+                    <li>Monthly optimization</li>
+                    <li>Email support</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-name">Growth</div>
+                <div class="pricing-price">$1,000<span>/mo</span></div>
+                <div class="pricing-desc">Full revenue system. Most popular.</div>
+                <ul class="pricing-features">
+                    <li>Unlimited AI agents & workflows</li>
+                    <li>Lead capture + follow-up + review systems</li>
+                    <li>Custom integrations</li>
+                    <li>Weekly strategy calls</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-name">Enterprise</div>
+                <div class="pricing-price">$2,500<span>/mo</span></div>
+                <div class="pricing-desc">Complete partnership. On-site included.</div>
+                <ul class="pricing-features">
+                    <li>Everything in Growth</li>
+                    <li>On-site consultation (Tucson area)</li>
+                    <li>Custom AI development</li>
+                    <li>Team training & documentation</li>
+                    <li>Dedicated support line</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">The Process</h2>
+        <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+            <div style="margin-bottom: 3rem;">
+                <div style="font-family: 'Crimson Pro', serif; font-size: 2rem; color: var(--gold); margin-bottom: 1rem;">1. Revenue Audit</div>
+                <p style="color: var(--text-light);">We analyze your current lead flow, conversion rates, and operational bottlenecks. You'll see exactly where you're losing money.</p>
+            </div>
+            <div style="margin-bottom: 3rem;">
+                <div style="font-family: 'Crimson Pro', serif; font-size: 2rem; color: var(--gold); margin-bottom: 1rem;">2. System Design</div>
+                <p style="color: var(--text-light);">We design automation architecture specific to your business. No cookie-cutter solutions—your workflow, automated.</p>
+            </div>
+            <div style="margin-bottom: 3rem;">
+                <div style="font-family: 'Crimson Pro', serif; font-size: 2rem; color: var(--gold); margin-bottom: 1rem;">3. Build & Launch</div>
+                <p style="color: var(--text-light);">2-week implementation. We build, test, and train your team. You approve everything before it goes live.</p>
+            </div>
+            <div>
+                <div style="font-family: 'Crimson Pro', serif; font-size: 2rem; color: var(--gold); margin-bottom: 1rem;">4. Optimize</div>
+                <p style="color: var(--text-light);">Monthly reviews of conversion data. Continuous improvements to increase your ROI.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--navy); color: white; text-align: center;">
+        <h2 class="section-title" style="color: white;">Ready to Stop Losing Revenue?</h2>
+        <p style="opacity: 0.8; margin-bottom: 2rem;">Free 30-minute revenue audit. No pitch. Just an honest assessment of where you're leaking money.</p>
+        <a href="mailto:blaine@aitucson.com?subject=Revenue%20Audit%20Request" class="hero-cta">Schedule Your Free Audit</a>
+    </section>
+
+    <footer class="footer">
+        <p><strong style="color: var(--gold);">AITucson</strong> — Revenue Systems for Growing Businesses</p>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem;">📍 Tucson, Arizona • blaine@aitucson.com</p>
+    </footer>
+</body>
+</html>

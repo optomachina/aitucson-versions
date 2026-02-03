@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITucson — AI Automation Agency</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0f;
+            --surface: #13131a;
+            --surface-light: #1a1a24;
+            --text: #ffffff;
+            --text-secondary: #8b8b9a;
+            --accent: #00ff88;
+            --accent-dim: #00cc6a;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .header {
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid var(--surface-light);
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+        }
+        .logo::before {
+            content: '> ';
+            color: var(--accent);
+        }
+        .nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: var(--accent);
+        }
+        .hero {
+            padding: 8rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(0,255,136,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 span {
+            color: var(--accent);
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+        .btn-primary:hover {
+            background: var(--accent-dim);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--surface-light);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-label {
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .feature {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--surface-light);
+            transition: all 0.3s;
+        }
+        .feature:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        .feature-number {
+            font-family: 'Courier New', monospace;
+            color: var(--accent);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        .feature h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .feature p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+        .code-block {
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        .code-block .comment { color: var(--text-secondary); }
+        .code-block .keyword { color: var(--accent); }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 4rem 5%;
+            background: var(--surface);
+            border-top: 1px solid var(--surface-light);
+            border-bottom: 1px solid var(--surface-light);
+        }
+        .metric {
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+        }
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        .case-study {
+            background: var(--surface);
+            padding: 6rem 5%;
+        }
+        .case-study-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .case-study h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .case-study p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .before-after > div {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+        .before {
+            background: rgba(255, 59, 48, 0.1);
+            border: 1px solid rgba(255, 59, 48, 0.3);
+        }
+        .after {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        .before-after h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+        .pricing {
+            padding: 6rem 5%;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 3rem auto 0;
+        }
+        .pricing-card {
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border-color: var(--accent);
+            background: linear-gradient(180deg, var(--surface) 0%, rgba(0,255,136,0.05) 100%);
+        }
+        .pricing-card.featured::before {
+            content: 'RECOMMENDED';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--bg);
+            padding: 0.25rem 1rem;
+            font-size: 0.625rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+        .pricing-tier {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        .pricing-desc {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            margin-bottom: 2rem;
+        }
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--surface-light);
+            font-size: 0.9375rem;
+        }
+        .pricing-features li::before {
+            content: '>';
+            color: var(--accent);
+            margin-right: 0.75rem;
+            font-family: 'Courier New', monospace;
+        }
+        .footer {
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--surface-light);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        @media (max-width: 768px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .case-study-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">AITucson</div>
+            <nav class="nav">
+                <a href="#services">Services</a>
+                <a href="#case-study">Case Study</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact" style="color: var(--accent);">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">AI Automation Agency</div>
+        <h1>Automate the <span>Boring Stuff</span></h1>
+        <p>Custom AI agents and workflow automation for Tucson businesses. Stop doing work that software should handle.</p>
+        <div class="cta-group">
+            <a href="#pricing" class="btn btn-primary">View Pricing</a>
+            <a href="#case-study" class="btn btn-outline">See Case Study</a>
+        </div>
+    </section>
+
+    <section class="metrics">
+        <div class="metric">
+            <div class="metric-value">40%</div>
+            <div class="metric-label">More Leads Captured</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">15hrs</div>
+            <div class="metric-label">Weekly Time Saved</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">3x</div>
+            <div class="metric-label">Faster Response</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">24/7</div>
+            <div class="metric-label">AI Availability</div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="section-header">
+            <div class="section-label">Capabilities</div>
+            <h2 class="section-title">What We Build</h2>
+            <p class="section-subtitle">Custom automation infrastructure for service businesses</p>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-number">001</div>
+                <h3>AI Voice Agents</h3>
+                <p>Custom voice AI that answers calls, qualifies leads, and books appointments. Integrates with your existing phone system.</p>
+                <div class="code-block">
+<span class="comment">// Example: Voice agent workflow</span>
+<span class="keyword">if</span> (caller.isNewLead) {
+  agent.qualifyBudget();
+  agent.scheduleConsultation();
+} <span class="keyword">else</span> {
+  agent.routeToVoicemail();
+}
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-number">002</div>
+                <h3>Workflow Automation</h3>
+                <p>Connect your CRM, email, calendar, and project management tools. Eliminate manual data entry.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-number">003</div>
+                <h3>Lead Response Systems</h3>
+                <p>Instant AI responses to form submissions and inquiries. Nurture leads while you sleep.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-number">004</div>
+                <h3>Custom Integrations</h3>
+                <p>API development to connect niche industry tools. Bluebeam, Paintscout, BuildingConnected—we make them talk.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="case-study" id="case-study">
+        <div class="case-study-content">
+            <div class="case-study-grid">
+                <div>
+                    <div class="section-label">Case Study</div>
+                    <h2>Joel's Painting</h2>
+                    <p>Tucson painting contractor getting 30+ calls/day. Owner answering phone at 10pm. 40% of leads never got a callback.</p>
+                    <p><strong>The Build:</strong></p>
+                    <ul style="margin: 1rem 0; color: var(--text-secondary); line-height: 2;">
+                        <li>AI voice agent with custom intake flow</li>
+                        <li>Automated estimate follow-up sequence</li>
+                        <li>BuildingConnected → CRM integration</li>
+                        <li>Review request automation</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="before-after">
+                        <div class="before">
+                            <h4>Before</h4>
+                            <ul style="list-style: none; font-size: 0.875rem; color: var(--text-secondary);">
+                                <li>• Owner answering all calls</li>
+                                <li>• 60% callback rate</li>
+                                <li>• Manual scheduling</li>
+                                <li>• 60-hour work weeks</li>
+                            </ul>
+                        </div>
+                        <div class="after">
+                            <h4>After</h4>
+                            <ul style="list-style: none; font-size: 0.875rem;">
+                                <li>• AI handles 90% of calls</li>
+                                <li>• 95% callback rate</li>
+                                <li>• Auto-scheduled consultations</li>
+                                <li>• 45-hour work weeks</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: rgba(0,255,136,0.05); border-radius: 0.75rem;">
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;">$12k/mo</div>
+                        <div style="color: var(--text-secondary); font-size: 0.875rem;">Additional revenue from captured leads</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <div class="section-label">Investment</div>
+            <h2 class="section-title">Transparent Pricing</h2>
+            <p class="section-subtitle">Monthly retainer. No setup fees. Cancel anytime.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-tier">Starter</div>
+                <div class="pricing-price">$500<span>/mo</span></div>
+                <div class="pricing-desc">Single automation. Perfect for testing the water.</div>
+                <ul class="pricing-features">
+                    <li>1 AI voice agent or workflow</li>
+                    <li>Basic CRM integration</li>
+                    <li>Email support</li>
+                    <li>Monthly optimization</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width: 100%; display: block; text-align: center;">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-tier">Professional</div>
+                <div class="pricing-price">$1,000<span>/mo</span></div>
+                <div class="pricing-desc">Full automation stack. For serious growth.</div>
+                <ul class="pricing-features">
+                    <li>Unlimited AI agents & workflows</li>
+                    <li>Custom integrations</li>
+                    <li>Website optimization</li>
+                    <li>Priority support</li>
+                    <li>Weekly strategy calls</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" style="width: 100%; display: block; text-align: center;">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-tier">Enterprise</div>
+                <div class="pricing-price">$2,500<span>/mo</span></div>
+                <div class="pricing-desc">Fractional CTO. Complete tech partnership.</div>
+                <ul class="pricing-features">
+                    <li>Everything in Pro</li>
+                    <li>On-site consultation</li>
+                    <li>Custom AI development</li>
+                    <li>Team training</li>
+                    <li>Same-day support</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width: 100%; display: block; text-align: center;">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="section-header">
+            <div class="section-label">Next Steps</div>
+            <h2 class="section-title">Start With a Conversation</h2>
+            <p class="section-subtitle">No pitch. Just a technical audit of your current setup and honest recommendations.</p>
+        </div>
+        <div style="text-align: center;">
+            <a href="mailto:blaine@aitucson.com?subject=Automation%20Audit" class="btn btn-primary" style="font-size: 1.125rem; padding: 1.25rem 3rem;">Schedule Free Audit</a>
+            <p style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                📍 Tucson, AZ • ⚡ 48-hour response time
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p><strong>AITucson</strong> — AI Automation Agency</p>
+        <p>Custom automation for forward-thinking businesses</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITucson — Fractional CTO for Small Business</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #1a1a1a;
+            --gray: #2d2d2d;
+            --silver: #c0c0c0;
+            --gold: #c9a961;
+            --white: #fafafa;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+        .header {
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid var(--gray);
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+        .logo span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .nav a {
+            color: var(--silver);
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.8125rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .nav a:hover {
+            color: var(--gold);
+        }
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 5%;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, var(--black) 70%);
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+        }
+        .hero-tag {
+            font-size: 0.6875rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 strong {
+            font-weight: 600;
+            color: var(--gold);
+        }
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--silver);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8125rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: all 0.4s;
+        }
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 4rem auto;
+        }
+        .section {
+            padding: 5rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--silver);
+            font-weight: 300;
+            margin-bottom: 4rem;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .comparison-box {
+            padding: 2.5rem;
+            border: 1px solid var(--gray);
+        }
+        .comparison-box h3 {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--silver);
+            margin-bottom: 1.5rem;
+        }
+        .comparison-box ul {
+            list-style: none;
+        }
+        .comparison-box li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray);
+            font-size: 0.9375rem;
+        }
+        .traditional li::before {
+            content: '×';
+            color: #c0392b;
+            margin-right: 0.75rem;
+        }
+        .fractional li::before {
+            content: '✓';
+            color: var(--gold);
+            margin-right: 0.75rem;
+        }
+        .services-list {
+            display: grid;
+            gap: 2rem;
+        }
+        .service-item {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 2rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--gray);
+        }
+        .service-num {
+            font-size: 0.6875rem;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+        }
+        .service-item h3 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+        }
+        .service-item p {
+            color: var(--silver);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        .case-study {
+            background: var(--charcoal);
+            padding: 5rem 5%;
+        }
+        .case-study-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .case-study blockquote {
+            font-size: 1.5rem;
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: var(--silver);
+        }
+        .case-study cite {
+            font-style: normal;
+            color: var(--gold);
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+        }
+        .pricing {
+            padding: 5rem 5%;
+        }
+        .pricing-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .pricing-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .pricing-box {
+            padding: 2.5rem;
+            border: 1px solid var(--gray);
+        }
+        .pricing-box h4 {
+            font-size: 0.6875rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--silver);
+            margin-bottom: 1rem;
+        }
+        .pricing-box .price {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-box .price span {
+            font-size: 0.875rem;
+            color: var(--silver);
+        }
+        .pricing-box p {
+            color: var(--silver);
+            font-size: 0.9375rem;
+        }
+        .our-pricing {
+            background: linear-gradient(180deg, var(--charcoal) 0%, transparent 100%);
+            border: 1px solid var(--gold);
+            padding: 3rem;
+            margin-top: 2rem;
+        }
+        .our-pricing .price {
+            font-size: 3rem;
+            color: var(--gold);
+        }
+        .our-pricing .range {
+            font-size: 1.5rem;
+            color: var(--silver);
+        }
+        .footer {
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+        .footer p {
+            color: var(--silver);
+            font-size: 0.8125rem;
+            letter-spacing: 0.1em;
+        }
+        @media (max-width: 768px) {
+            .comparison { grid-template-columns: 1fr; }
+            .pricing-comparison { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">AI<span>Tucson</span></div>
+            <nav class="nav">
+                <a href="#difference">The Difference</a>
+                <a href="#services">Services</a>
+                <a href="#investment">Investment</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Fractional CTO Services</div>
+            <h1>Enterprise Technology.<br><strong>Without the Enterprise Price.</strong></h1>
+            <p>You don't need a full-time CTO. You need someone who understands technology strategy, implements systems that scale, and manages the technical complexity—so you can focus on running your business.</p>
+            <a href="#investment" class="cta-button">Explore Engagement Options</a>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section" id="difference">
+        <h2 class="section-title">The Fractional Advantage</h2>
+        <p class="section-subtitle">Why hire full-time when you don't need full-time?</p>
+        
+        <div class="comparison">
+            <div class="comparison-box traditional">
+                <h3>Full-Time CTO</h3>
+                <ul>
+                    <li>$200k–$400k annual salary</li>
+                    <li>Benefits, bonuses, equity</li>
+                    <li>Recruiting & onboarding time</li>
+                    <li>Management overhead</li>
+                    <li>May not understand small business</li>
+                    <li>Harder to part ways if not working</li>
+                </ul>
+            </div>
+            <div class="comparison-box fractional">
+                <h3>Fractional CTO</h3>
+                <ul>
+                    <li>$500–$2,500 monthly retainer</li>
+                    <li>No benefits or overhead</li>
+                    <li>Immediate start, no ramp-up</li>
+                    <li>Self-managing engagement</li>
+                    <li>Built for small business reality</li>
+                    <li>Flexible, month-to-month</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <h2 class="section-title">What You Get</h2>
+        <p class="section-subtitle">Strategic technology leadership for growing businesses</p>
+        
+        <div class="services-list">
+            <div class="service-item">
+                <div class="service-num">01</div>
+                <div>
+                    <h3>Technology Strategy</h3>
+                    <p>Roadmap development, tool selection, architecture decisions. Stop guessing which software to buy. Get expert guidance on building systems that scale with your business—not systems you'll outgrow in 6 months.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-num">02</div>
+                <div>
+                    <h3>AI & Automation Implementation</h3>
+                    <p>Custom AI agents, workflow automation, system integrations. We build and manage the technical infrastructure—voice agents, CRM automations, lead nurturing systems—so your team can focus on high-value work.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-num">03</div>
+                <div>
+                    <h3>Technical Operations</h3>
+                    <p>Ongoing system management, troubleshooting, optimization. Someone to call when things break. Someone to monitor performance and make continuous improvements. Someone who actually understands your setup.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-num">04</div>
+                <div>
+                    <h3>Team Enablement</h3>
+                    <p>Training, documentation, knowledge transfer. Your team needs to use these systems day-to-day. We provide training, create documentation, and ensure knowledge isn't locked in one person's head.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="case-study">
+        <div class="case-study-content">
+            <blockquote>"We were going to hire a full-time operations manager at $80k. Instead, we engaged Blaine for $1,000/month. He built us AI phone agents, automated our follow-ups, and integrated our tools. We saved $68k in year one and got better systems than we would have with an employee."</blockquote>
+            <cite>— Joel, Owner, Joel's Painting</cite>
+        </div>
+    </section>
+
+    <section class="pricing" id="investment">
+        <div class="pricing-content">
+            <h2 class="section-title">Investment</h2>
+            <p class="section-subtitle">A fraction of the cost. All of the expertise.</p>
+            
+            <div class="pricing-comparison">
+                <div class="pricing-box">
+                    <h4>Full-Time CTO</h4>
+                    <div class="price">$200k+<span>/year</span></div>
+                    <p>Plus benefits, overhead, management</p>
+                </div>
+                <div class="pricing-box">
+                    <h4>Operations Manager</h4>
+                    <div class="price">$60k+<span>/year</span></div>
+                    <p>Plus training, limited technical skills</p>
+                </div>
+            </div>
+            
+            <div class="our-pricing">
+                <h4 style="font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver); margin-bottom: 1.5rem;">Fractional CTO Services</h4>
+                <div class="price"><span class="range">$500 – $2,500</span></div>
+                <p style="color: var(--silver); margin-top: 1rem;">Monthly retainer based on scope. No hidden fees. No long-term contracts.</p>
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--gray);">
+                    <p style="color: var(--white); font-size: 0.9375rem;">
+                        <strong>Typical engagement:</strong> $1,000–$1,500/month<br>
+                        for small businesses with 2–10 employees
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section" style="text-align: center;">
+        <h2 class="section-title">Ready for Strategic Technology Leadership?</h2>
+        <p style="color: var(--silver); margin-bottom: 3rem;">Start with a complimentary technology audit. We'll assess your current systems and identify the highest-impact improvements.</p>
+        <a href="mailto:blaine@aitucson.com?subject=Fractional%20CTO%20Consultation" class="cta-button">Schedule Free Consultation</a>
+    </section>
+
+    <footer class="footer">
+        <p><strong style="color: var(--gold);">AITucson</strong> • Fractional CTO Services</p>
+        <p style="margin-top: 0.5rem;">Tucson, Arizona • blaine@aitucson.com</p>
+    </footer>
+</body>
+</html>
